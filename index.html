@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,19 +8,8 @@
 <title>وَنيس AI - صديقك الافتراضي</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Tahoma,Arial,sans-serif;
-background:#11101e;
-color:#fff;
-}
-header{
-padding:18px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-border-bottom:1px solid #302b49;
-}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#11101e;color:#fff}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302b49}
 .logo{font-size:25px;font-weight:bold;color:#c4a5ff}
 .logo span{color:white}
 .tag{color:#c4a5ff;font-size:12px}
@@ -29,82 +19,29 @@ main{max-width:1050px;margin:auto;padding:35px 20px}
 .hero h1 span{color:#bd9aff}
 .hero p{color:#b8b4c9;line-height:2}
 .section-title{font-size:21px;margin:25px 0 18px}
-.characters{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-gap:15px;
-}
-.character{
-background:#211e35;
-border:1px solid #393251;
-border-radius:18px;
-padding:22px 15px;
-text-align:center;
-cursor:pointer;
-transition:.2s;
-}
-.character:hover{border-color:#ae8aff;transform:translateY(-3px)}
-.avatar{
-width:75px;height:75px;border-radius:50%;
-display:flex;align-items:center;justify-content:center;
-font-size:38px;margin:0 auto 15px;
-background:#393052;
-}
+.characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.character{background:#211e35;border:1px solid #393251;border-radius:18px;padding:22px 15px;text-align:center}
+.avatar{width:75px;height:75px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 15px;background:#393052}
 .character h3{margin:8px 0}
 .character p{color:#aaa5bd;font-size:13px;line-height:1.8}
-.character button,.send{
-border:0;border-radius:12px;
-background:#8055d9;color:white;
-padding:12px 20px;font-weight:bold;
-cursor:pointer;
-}
+.character button,.send{border:0;border-radius:12px;background:#8055d9;color:white;padding:12px 20px;font-weight:bold;cursor:pointer}
 .character button{width:100%;margin-top:10px}
-.note{
-margin-top:30px;padding:16px;
-border-radius:14px;background:#211e35;
-color:#bdb7d0;font-size:12px;line-height:2;
-}
-#chat{
-display:none;margin-top:28px;
-background:#211e35;border:1px solid #393251;
-border-radius:18px;overflow:hidden;
-}
-.chat-head{
-padding:16px;background:#302849;
-display:flex;justify-content:space-between;align-items:center;
-}
-.chat-head button{
-background:transparent;color:white;border:0;
-font-size:22px;cursor:pointer;
-}
-.messages{
-height:290px;overflow-y:auto;padding:18px;
-display:flex;flex-direction:column;gap:12px;
-}
-.message{
-padding:12px 15px;border-radius:14px;
-max-width:85%;line-height:1.8;font-size:14px;
-}
+.note{margin-top:30px;padding:16px;border-radius:14px;background:#211e35;color:#bdb7d0;font-size:12px;line-height:2}
+#chat{display:none;margin-top:28px;background:#211e35;border:1px solid #393251;border-radius:18px;overflow:hidden}
+.chat-head{padding:16px;background:#302849;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{background:transparent;color:white;border:0;font-size:22px}
+.messages{height:290px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.message{padding:12px 15px;border-radius:14px;max-width:85%;line-height:1.8;font-size:14px;white-space:pre-wrap}
 .bot{background:#393052;align-self:flex-start}
 .user{background:#7048bd;align-self:flex-end}
-.chat-input{
-display:flex;gap:8px;padding:12px;
-border-top:1px solid #393251;
-}
-.chat-input input{
-flex:1;min-width:0;background:#17152c;
-border:1px solid #49405f;border-radius:12px;
-padding:13px;color:white;font-size:14px;
-}
+.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid #393251}
+.chat-input input{flex:1;min-width:0;background:#17152c;border:1px solid #49405f;border-radius:12px;padding:13px;color:white;font-size:14px}
+.send:disabled{opacity:.5}
 footer{text-align:center;padding:25px;color:#817b98;font-size:12px}
-@media(max-width:480px){
-.hero h1{font-size:27px}
-main{padding:20px 14px}
-}
+@media(max-width:480px){.hero h1{font-size:27px}main{padding:20px 14px}}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">♥ وَنيس <span>AI</span></div>
 <div class="tag">رفيقك الافتراضي</div>
@@ -114,32 +51,28 @@ main{padding:20px 14px}
 <section class="hero">
 <div style="font-size:42px">💜</div>
 <h1>مو مجرد ذكاء اصطناعي...<br><span>ونيس يسمعك ويحچي وياك</span></h1>
-<p>مساحتك الخاصة للسوالف والضحك والفضفضة.<br>
-اختار الشخصية اللي تحبها وابدأ حكايتك.</p>
+<p>مساحتك الخاصة للسوالف والضحك والفضفضة.<br>اختار الشخصية اللي تحبها وابدأ حكايتك.</p>
 </section>
 
 <h2 class="section-title">اختار ونيسك ❤️</h2>
-
 <section class="characters">
 <div class="character">
 <div class="avatar">😊</div>
 <h3>الصديق العراقي</h3>
 <p>صديق قريب، يحب السوالف والضحك ويسمعك بكل وقت.</p>
-<button onclick="openChat('الصديق العراقي')">ابدأ السوالف</button>
+<button onclick="openChat('friend','الصديق العراقي')">ابدأ السوالف</button>
 </div>
-
 <div class="character">
 <div class="avatar">🌹</div>
 <h3>الحبيبة الافتراضية</h3>
 <p>شخصية حنونة ورومانسية، تحب الكلام الجميل والاهتمام.</p>
-<button onclick="openChat('الحبيبة الافتراضية')">ابدأ المحادثة</button>
+<button onclick="openChat('lover','الحبيبة الافتراضية')">ابدأ المحادثة</button>
 </div>
-
 <div class="character">
 <div class="avatar">🧠</div>
 <h3>الصديق الحكيم</h3>
 <p>يسمعك ويساعدك على التفكير ويشاركك النصائح.</p>
-<button onclick="openChat('الصديق الحكيم')">تحدث معه</button>
+<button onclick="openChat('wise','الصديق الحكيم')">تحدث معه</button>
 </div>
 </section>
 
@@ -148,33 +81,45 @@ main{padding:20px 14px}
 <strong id="chatName">الصديق العراقي</strong>
 <button onclick="closeChat()">×</button>
 </div>
-<div class="messages" id="messages">
-<div class="message bot">هلا بيك! شلونك اليوم؟ 😊</div>
-</div>
+<div class="messages" id="messages"></div>
 <div class="chat-input">
-<input id="userMessage" placeholder="اكتب رسالتك هنا..." />
-<button class="send" onclick="sendMessage()">إرسال</button>
+<input id="userMessage" placeholder="اكتب رسالتك هنا..." autocomplete="off">
+<button class="send" id="sendButton" onclick="sendMessage()">إرسال</button>
 </div>
 </section>
 
 <div class="note">
 🔒 وَنيس AI شخصية افتراضية تعمل بالذكاء الاصطناعي.
-هذه نسخة تجريبية أولية، وسيتم إضافة المحادثة الذكية الحقيقية
-وحفظ المحادثات والصوت في المراحل القادمة.
+محادثتك تُرسل إلى خادم وَنيس لمعالجتها. هذه نسخة أولية، وسيتم تطوير حفظ المحادثات والصوت لاحقاً.
 </div>
 </main>
-
 <footer>وَنيس AI © 2026 - كل الحقوق محفوظة</footer>
 
 <script>
-let currentCharacter="الصديق العراقي";
+const API_URL="https://wanees-ai-api.ahmedalnashe3.workers.dev/";
 
-function openChat(name){
+let currentPersona="friend";
+let currentCharacter="الصديق العراقي";
+let history=[];
+let busy=false;
+
+function addMessage(text,type){
+const box=document.getElementById("messages");
+const item=document.createElement("div");
+item.className="message "+type;
+item.textContent=text;
+box.appendChild(item);
+box.scrollTop=box.scrollHeight;
+}
+
+function openChat(persona,name){
+currentPersona=persona;
 currentCharacter=name;
+history=[];
 document.getElementById("chatName").textContent=name;
+document.getElementById("messages").innerHTML="";
+addMessage("هلا بيك، نورت وَنيس AI ❤️ شلونك اليوم؟","bot");
 document.getElementById("chat").style.display="block";
-document.getElementById("messages").innerHTML=
-'<div class="message bot">هلا بيك، نورت وَنيس AI ❤️ شلونك اليوم؟</div>';
 document.getElementById("chat").scrollIntoView({behavior:"smooth"});
 }
 
@@ -182,29 +127,64 @@ function closeChat(){
 document.getElementById("chat").style.display="none";
 }
 
-function sendMessage(){
+async function sendMessage(){
+if(busy)return;
+
 const input=document.getElementById("userMessage");
+const button=document.getElementById("sendButton");
 const value=input.value.trim();
 if(!value)return;
 
-const messages=document.getElementById("messages");
-const user=document.createElement("div");
-user.className="message user";
-user.textContent=value;
-messages.appendChild(user);
+addMessage(value,"user");
 input.value="";
+history.push({role:"user",content:value});
 
-const reply=document.createElement("div");
-reply.className="message bot";
-reply.textContent="وصلتني رسالتك ❤️ هذه نسخة تجريبية، وسنربط "+currentCharacter+" بمحرك ذكاء اصطناعي حقيقي في المرحلة القادمة.";
-messages.appendChild(reply);
-messages.scrollTop=messages.scrollHeight;
+busy=true;
+button.disabled=true;
+button.textContent="يفكر...";
+
+const loading=document.createElement("div");
+loading.className="message bot";
+loading.textContent="وَنيس يكتب لك... ❤️";
+document.getElementById("messages").appendChild(loading);
+
+try{
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+message:value,
+persona:currentPersona,
+history:history.slice(-12)
+})
+});
+
+const data=await response.json();
+loading.remove();
+
+if(!response.ok || !data.success){
+throw new Error(data.error || "تعذر الاتصال بالخادم");
+}
+
+const reply=data.reply || "لم تصلني إجابة، حاول مرة أخرى.";
+addMessage(reply,"bot");
+history.push({role:"assistant",content:reply});
+history=history.slice(-12);
+
+}catch(error){
+loading.remove();
+addMessage("عذراً، صار خلل بالاتصال بوَنيس. تأكد من الإنترنت وحاول مرة ثانية. ❤️","bot");
+console.error(error);
+}finally{
+busy=false;
+button.disabled=false;
+button.textContent="إرسال";
+}
 }
 
 document.getElementById("userMessage").addEventListener("keydown",function(e){
 if(e.key==="Enter")sendMessage();
 });
 </script>
-
 </body>
 </html>
