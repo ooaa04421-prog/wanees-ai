@@ -6,98 +6,310 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17152c">
 <title>وَنيس AI - صديقك الافتراضي</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#11101e;color:#fff}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #302b49}
+
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#11101e;
+color:#fff
+}
+
+header{
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #302b49
+}
+
 .logo{font-size:25px;font-weight:bold;color:#c4a5ff}
 .logo span{color:white}
 .tag{color:#c4a5ff;font-size:12px}
+
 main{max-width:1050px;margin:auto;padding:35px 20px}
+
 .hero{text-align:center;padding:30px 5px 35px}
 .hero h1{font-size:34px;margin:8px 0 15px}
 .hero h1 span{color:#bd9aff}
 .hero p{color:#b8b4c9;line-height:2}
+
 .section-title{font-size:21px;margin:25px 0 18px}
-.characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.character{background:#211e35;border:1px solid #393251;border-radius:18px;padding:22px 15px;text-align:center}
-.avatar{width:75px;height:75px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 15px;background:#393052}
+
+.characters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:15px
+}
+
+.character{
+background:#211e35;
+border:1px solid #393251;
+border-radius:18px;
+padding:22px 15px;
+text-align:center
+}
+
+.avatar{
+width:75px;
+height:75px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+margin:0 auto 15px;
+background:#393052
+}
+
 .character h3{margin:8px 0}
 .character p{color:#aaa5bd;font-size:13px;line-height:1.8}
-.character button,.send{border:0;border-radius:12px;background:#8055d9;color:white;padding:12px 20px;font-weight:bold;cursor:pointer}
-.character button{width:100%;margin-top:10px}
-.note{margin-top:30px;padding:16px;border-radius:14px;background:#211e35;color:#bdb7d0;font-size:12px;line-height:2}
-#chat{display:none;margin-top:28px;background:#211e35;border:1px solid #393251;border-radius:18px;overflow:hidden}
-.chat-head{padding:16px;background:#302849;display:flex;justify-content:space-between;align-items:center}
-.chat-head button{background:transparent;color:white;border:0;font-size:22px}
-.messages{height:290px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.message{padding:12px 15px;border-radius:14px;max-width:85%;line-height:1.8;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.character button,.send,.image-button{
+border:0;
+border-radius:12px;
+color:white;
+padding:12px 16px;
+font-weight:bold;
+cursor:pointer
+}
+
+.character button{
+background:#8055d9;
+width:100%;
+margin-top:10px
+}
+
+#chat{
+display:none;
+margin-top:28px;
+background:#211e35;
+border:1px solid #393251;
+border-radius:18px;
+overflow:hidden
+}
+
+.chat-head{
+padding:16px;
+background:#302849;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+
+.chat-head button{
+background:transparent;
+color:white;
+border:0;
+font-size:22px
+}
+
+.messages{
+height:380px;
+overflow-y:auto;
+padding:18px;
+display:flex;
+flex-direction:column;
+gap:12px
+}
+
+.message{
+padding:12px 15px;
+border-radius:14px;
+max-width:85%;
+line-height:1.8;
+font-size:14px;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+
 .bot{background:#393052;align-self:flex-start}
 .user{background:#7048bd;align-self:flex-end}
-.error{background:#592c3c;border:1px solid #a84d68;color:#ffe0e8;max-width:100%;font-size:12px;direction:ltr;text-align:left}
-.chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid #393251}
-.chat-input input{flex:1;min-width:0;background:#17152c;border:1px solid #49405f;border-radius:12px;padding:13px;color:white;font-size:14px}
-.send:disabled{opacity:.5}
-footer{text-align:center;padding:25px;color:#817b98;font-size:12px}
-@media(max-width:480px){.hero h1{font-size:27px}main{padding:20px 14px}}
+
+.error{
+background:#592c3c;
+border:1px solid #a84d68;
+color:#ffe0e8;
+max-width:100%;
+font-size:12px;
+direction:ltr;
+text-align:left
+}
+
+.image-message{
+background:#393052;
+align-self:flex-start;
+width:min(85%,360px);
+padding:10px;
+border-radius:14px
+}
+
+.image-message img{
+display:block;
+width:100%;
+height:auto;
+border-radius:10px
+}
+
+.image-caption{
+font-size:13px;
+color:#e2d8f8;
+margin-top:8px;
+white-space:pre-wrap
+}
+
+.chat-input{
+display:flex;
+gap:8px;
+padding:12px;
+border-top:1px solid #393251;
+flex-wrap:wrap
+}
+
+.chat-input input{
+flex:1;
+min-width:150px;
+background:#17152c;
+border:1px solid #49405f;
+border-radius:12px;
+padding:13px;
+color:white;
+font-size:14px
+}
+
+.send{background:#8055d9}
+.image-button{background:#a044a8}
+
+.send:disabled,.image-button:disabled{opacity:.5;cursor:not-allowed}
+
+.note{
+margin-top:30px;
+padding:16px;
+border-radius:14px;
+background:#211e35;
+color:#bdb7d0;
+font-size:12px;
+line-height:2
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#817b98;
+font-size:12px
+}
+
+@media(max-width:480px){
+.hero h1{font-size:27px}
+main{padding:20px 14px}
+.chat-input{gap:6px}
+.chat-input button{flex:1}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">♥ وَنيس <span>AI</span></div>
 <div class="tag">رفيقك الافتراضي</div>
 </header>
 
 <main>
+
 <section class="hero">
 <div style="font-size:42px">💜</div>
-<h1>مو مجرد ذكاء اصطناعي...<br><span>ونيس يسمعك ويحچي وياك</span></h1>
-<p>مساحتك الخاصة للسوالف والضحك والفضفضة.<br>اختار الشخصية اللي تحبها وابدأ حكايتك.</p>
+<h1>مو مجرد ذكاء اصطناعي...<br>
+<span>ونيس يسمعك ويحچي وياك</span></h1>
+<p>
+مساحتك الخاصة للسوالف والضحك والفضفضة.<br>
+اختار الشخصية اللي تحبها وابدأ حكايتك.
+</p>
 </section>
 
 <h2 class="section-title">اختار ونيسك ❤️</h2>
+
 <section class="characters">
+
 <div class="character">
 <div class="avatar">😊</div>
 <h3>الصديق العراقي</h3>
 <p>صديق قريب، يحب السوالف والضحك ويسمعك بكل وقت.</p>
-<button onclick="openChat('friend','الصديق العراقي')">ابدأ السوالف</button>
+<button onclick="openChat('friend','الصديق العراقي')">
+ابدأ السوالف
+</button>
 </div>
+
 <div class="character">
 <div class="avatar">🌹</div>
 <h3>الحبيبة الافتراضية</h3>
 <p>شخصية حنونة ورومانسية، تحب الكلام الجميل والاهتمام.</p>
-<button onclick="openChat('lover','الحبيبة الافتراضية')">ابدأ المحادثة</button>
+<button onclick="openChat('lover','الحبيبة الافتراضية')">
+ابدأ المحادثة
+</button>
 </div>
+
 <div class="character">
 <div class="avatar">🧠</div>
 <h3>الصديق الحكيم</h3>
 <p>يسمعك ويساعدك على التفكير ويشاركك النصائح.</p>
-<button onclick="openChat('wise','الصديق الحكيم')">تحدث معه</button>
+<button onclick="openChat('wise','الصديق الحكيم')">
+تحدث معه
+</button>
 </div>
+
 </section>
 
 <section id="chat">
+
 <div class="chat-head">
 <strong id="chatName">الصديق العراقي</strong>
 <button onclick="closeChat()">×</button>
 </div>
+
 <div class="messages" id="messages"></div>
+
 <div class="chat-input">
-<input id="userMessage" placeholder="اكتب رسالتك هنا..." autocomplete="off">
-<button class="send" id="sendButton" onclick="sendMessage()">إرسال</button>
+
+<input
+id="userMessage"
+placeholder="اكتب رسالتك أو وصف الصورة..."
+autocomplete="off"
+>
+
+<button
+class="send"
+id="sendButton"
+onclick="sendMessage()"
+>
+إرسال
+</button>
+
+<button
+class="image-button"
+id="imageButton"
+onclick="generateImage()"
+>
+🖼️ إنشاء صورة
+</button>
+
 </div>
 </section>
 
 <div class="note">
 🔒 وَنيس AI شخصية افتراضية تعمل بالذكاء الاصطناعي.
-محادثتك تُرسل إلى خادم وَنيس لمعالجتها. هذه نسخة أولية.
+محادثتك تُرسل إلى خادم وَنيس لمعالجتها.
+الصور تُنشأ عند طلبك فقط.
 </div>
+
 </main>
 
 <footer>وَنيس AI © 2026 - كل الحقوق محفوظة</footer>
 
 <script>
+
 const API_URL="https://wanees-ai-api.ahmedalnashe3.workers.dev/";
 
 let currentPersona="friend";
@@ -105,21 +317,56 @@ let history=[];
 let busy=false;
 
 function addMessage(text,type){
+
 const box=document.getElementById("messages");
 const item=document.createElement("div");
+
 item.className="message "+type;
 item.textContent=text;
+
 box.appendChild(item);
 box.scrollTop=box.scrollHeight;
+
+return item;
+}
+
+function addImageMessage(imageData,caption){
+
+const box=document.getElementById("messages");
+
+const item=document.createElement("div");
+item.className="image-message";
+
+const img=document.createElement("img");
+img.alt="صورة أنشأها وَنيس";
+img.src=imageData;
+
+const text=document.createElement("div");
+text.className="image-caption";
+text.textContent=caption || "صورة من وَنيس ❤️";
+
+item.appendChild(img);
+item.appendChild(text);
+
+box.appendChild(item);
+box.scrollTop=box.scrollHeight;
+
 return item;
 }
 
 function openChat(persona,name){
+
 currentPersona=persona;
 history=[];
+
 document.getElementById("chatName").textContent=name;
 document.getElementById("messages").innerHTML="";
-addMessage("هلا بيك، نورت وَنيس AI ❤️ شلونك اليوم؟","bot");
+
+addMessage(
+"هلا بيك، نورت وَنيس AI ❤️ شلونك اليوم؟",
+"bot"
+);
+
 document.getElementById("chat").style.display="block";
 document.getElementById("chat").scrollIntoView({behavior:"smooth"});
 }
@@ -128,26 +375,41 @@ function closeChat(){
 document.getElementById("chat").style.display="none";
 }
 
+function setBusy(value){
+
+busy=value;
+
+document.getElementById("sendButton").disabled=value;
+document.getElementById("imageButton").disabled=value;
+
+document.getElementById("sendButton").textContent=
+value ? "انتظر..." : "إرسال";
+
+document.getElementById("imageButton").textContent=
+value ? "جاري العمل..." : "🖼️ إنشاء صورة";
+}
+
 async function sendMessage(){
+
 if(busy)return;
 
 const input=document.getElementById("userMessage");
-const button=document.getElementById("sendButton");
 const value=input.value.trim();
 
 if(!value)return;
 
 addMessage(value,"user");
 input.value="";
-history.push({role:"user",content:value});
 
-busy=true;
-button.disabled=true;
-button.textContent="يفكر...";
+history.push({role:"user",content:value});
+history=history.slice(-12);
+
+setBusy(true);
 
 const loading=addMessage("وَنيس يكتب لك... ❤️","bot");
 
 try{
+
 const response=await fetch(API_URL,{
 method:"POST",
 headers:{"Content-Type":"application/json"},
@@ -161,12 +423,14 @@ history:history.slice(-12)
 const responseText=await response.text();
 
 let data;
+
 try{
 data=JSON.parse(responseText);
-}catch(parseError){
+}catch(error){
 throw new Error(
-"تعذر قراءة رد الخادم. HTTP: "+response.status+
-" | الرد: "+responseText.slice(0,500)
+"تعذر قراءة رد الخادم. HTTP: "+
+response.status+
+" | "+responseText.slice(0,400)
 );
 }
 
@@ -174,40 +438,168 @@ if(!response.ok || !data.success){
 throw new Error(
 "HTTP "+response.status+" | "+
 (data.error || "الخادم لم يقبل الطلب")+
-(data.details ? " | التفاصيل: "+data.details : "")
+(data.details ? " | "+data.details : "")
 );
 }
 
 if(typeof data.reply!=="string" || !data.reply.trim()){
-throw new Error("الخادم نجح لكنه لم يرسل نص الرد.");
+throw new Error("الخادم لم يرسل نص الرد.");
 }
 
 loading.remove();
+
 addMessage(data.reply.trim(),"bot");
-history.push({role:"assistant",content:data.reply.trim()});
+
+history.push({
+role:"assistant",
+content:data.reply.trim()
+});
+
 history=history.slice(-12);
 
 }catch(error){
+
 loading.remove();
 
-const details=error && error.message
-? error.message
-: String(error);
+addMessage(
+"تعذر الاتصال بوَنيس.\nسبب الخطأ:\n"+
+(error.message || String(error)),
+"error"
+);
 
-addMessage("تعذر الاتصال بوَنيس.\nسبب الخطأ:\n"+details,"error");
-
-console.error("Wanees connection error:",error);
+console.error("Wanees chat error:",error);
 
 }finally{
-busy=false;
-button.disabled=false;
-button.textContent="إرسال";
+
+setBusy(false);
+
 }
 }
 
-document.getElementById("userMessage").addEventListener("keydown",function(e){
-if(e.key==="Enter")sendMessage();
+async function generateImage(){
+
+if(busy)return;
+
+const input=document.getElementById("userMessage");
+const prompt=input.value.trim();
+
+if(!prompt){
+
+addMessage(
+"اكتب وصف الصورة التي تريدها أولاً ❤️",
+"bot"
+);
+
+input.focus();
+return;
+}
+
+addMessage("🖼️ طلب صورة: "+prompt,"user");
+
+input.value="";
+
+setBusy(true);
+
+const loading=addMessage(
+"وَنيس ينشئ الصورة الآن... انتظر قليلاً 🎨",
+"bot"
+);
+
+try{
+
+const response=await fetch(API_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+action:"generate_image",
+persona:currentPersona,
+prompt:prompt
+})
 });
+
+const responseText=await response.text();
+
+let data;
+
+try{
+
+data=JSON.parse(responseText);
+
+}catch(error){
+
+throw new Error(
+"تعذر قراءة رد الخادم. HTTP: "+
+response.status+
+" | "+responseText.slice(0,400)
+);
+
+}
+
+if(!response.ok || !data.success){
+
+throw new Error(
+"HTTP "+response.status+" | "+
+(data.error || "فشل إنشاء الصورة")+
+(data.details ? " | "+data.details : "")
+);
+
+}
+
+if(
+typeof data.image!=="string" ||
+!data.image.startsWith("data:image/")
+){
+
+throw new Error("الخادم لم يرجع صورة صالحة.");
+
+}
+
+const imageItem=addImageMessage(
+data.image,
+"تفضل، هذه الصورة التي طلبتها ❤️"
+);
+
+const img=imageItem.querySelector("img");
+
+img.onerror=function(){
+
+addMessage(
+"وصلت بيانات الصورة، لكن تعذر عرضها. حاول مرة أخرى.",
+"error"
+);
+
+};
+
+}catch(error){
+
+addMessage(
+"تعذر إنشاء الصورة.\nسبب الخطأ:\n"+
+(error.message || String(error)),
+"error"
+);
+
+console.error("Wanees image error:",error);
+
+}finally{
+
+loading.remove();
+setBusy(false);
+
+}
+
+}
+
+document
+.getElementById("userMessage")
+.addEventListener("keydown",function(event){
+
+if(event.key==="Enter"){
+sendMessage();
+}
+
+});
+
 </script>
+
 </body>
 </html>
