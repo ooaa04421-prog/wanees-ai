@@ -225,22 +225,13 @@ main{padding:20px 14px}
 <span>ونيس يسمعك ويحچي وياك</span></h1>
 <p>
 مساحتك الخاصة للسوالف والضحك والفضفضة.<br>
-اختار الشخصية اللي تحبها وابدأ حكايتك.
+ابدأ حكايتك مع وَنيسك.
 </p>
 </section>
 
-<h2 class="section-title">اختار ونيسك ❤️</h2>
+<h2 class="section-title">ونيسك ❤️</h2>
 
 <section class="characters">
-
-<div class="character">
-<div class="avatar">😊</div>
-<h3>الصديق العراقي</h3>
-<p>صديق قريب، يحب السوالف والضحك ويسمعك بكل وقت.</p>
-<button onclick="openChat('friend','الصديق العراقي')">
-ابدأ السوالف
-</button>
-</div>
 
 <div class="character">
 <div class="avatar">🌹</div>
@@ -251,21 +242,12 @@ main{padding:20px 14px}
 </button>
 </div>
 
-<div class="character">
-<div class="avatar">🧠</div>
-<h3>الصديق الحكيم</h3>
-<p>يسمعك ويساعدك على التفكير ويشاركك النصائح.</p>
-<button onclick="openChat('wise','الصديق الحكيم')">
-تحدث معه
-</button>
-</div>
-
 </section>
 
 <section id="chat">
 
 <div class="chat-head">
-<strong id="chatName">الصديق العراقي</strong>
+<strong id="chatName">الحبيبة الافتراضية</strong>
 <button onclick="closeChat()">×</button>
 </div>
 
@@ -312,7 +294,7 @@ onclick="generateImage()"
 
 const API_URL="https://wanees-ai-api.ahmedalnashe3.workers.dev/";
 
-let currentPersona="friend";
+let currentPersona="lover";
 let history=[];
 let busy=false;
 
