@@ -18,7 +18,7 @@ color:#fff
 }
 
 header{
-padding:18px 6%;
+padding:16px 6%;
 display:flex;
 justify-content:space-between;
 align-items:center;
@@ -29,7 +29,7 @@ border-bottom:1px solid #302b49
 .logo span{color:white}
 .tag{color:#c4a5ff;font-size:12px}
 
-main{max-width:1050px;margin:auto;padding:35px 20px}
+main{max-width:1050px;margin:auto;padding:30px 20px}
 
 .hero{text-align:center;padding:30px 5px 35px}
 .hero h1{font-size:34px;margin:8px 0 15px}
@@ -53,14 +53,9 @@ text-align:center
 }
 
 .avatar{
-width:75px;
-height:75px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:38px;
-margin:0 auto 15px;
+width:75px;height:75px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:38px;margin:0 auto 15px;
 background:#393052
 }
 
@@ -68,144 +63,163 @@ background:#393052
 .character p{color:#aaa5bd;font-size:13px;line-height:1.8}
 
 .character button,.send,.image-button{
-border:0;
-border-radius:12px;
-color:white;
-padding:12px 16px;
-font-weight:bold;
-cursor:pointer
+border:0;border-radius:12px;color:white;
+padding:12px 16px;font-weight:bold;cursor:pointer
 }
 
 .character button{
-background:#8055d9;
-width:100%;
-margin-top:10px
+background:#8055d9;width:100%;margin-top:10px
 }
 
 #chat{
-display:none;
-margin-top:28px;
-background:#211e35;
-border:1px solid #393251;
-border-radius:18px;
-overflow:hidden
+display:none;margin-top:28px;
+background:#17152c;border:1px solid #393251;
+border-radius:18px;overflow:hidden;
+box-shadow:0 10px 35px #0005
 }
 
 .chat-head{
-padding:16px;
-background:#302849;
-display:flex;
-justify-content:space-between;
+padding:14px 17px;background:#302849;
+display:flex;justify-content:space-between;
 align-items:center
 }
 
+.profile{
+display:flex;align-items:center;gap:11px
+}
+
+.profile-avatar{
+width:43px;height:43px;border-radius:50%;
+background:#8055d9;display:flex;
+align-items:center;justify-content:center;font-size:22px
+}
+
+.profile-info strong{display:block;font-size:14px}
+.online{font-size:11px;color:#b7e7c5;margin-top:5px}
+
 .chat-head button{
-background:transparent;
-color:white;
-border:0;
-font-size:22px
+background:transparent;color:white;border:0;font-size:25px;
+cursor:pointer
 }
 
 .messages{
-height:380px;
-overflow-y:auto;
-padding:18px;
-display:flex;
-flex-direction:column;
-gap:12px
+height:430px;overflow-y:auto;padding:18px 14px;
+display:flex;flex-direction:column;gap:12px;
+background-color:#17152c;
+background-image:radial-gradient(#ffffff08 1px,transparent 1px);
+background-size:22px 22px;
+scroll-behavior:smooth
 }
 
 .message{
-padding:12px 15px;
-border-radius:14px;
-max-width:85%;
-line-height:1.8;
-font-size:14px;
-white-space:pre-wrap;
-overflow-wrap:anywhere
+padding:10px 13px 7px;border-radius:15px;
+max-width:85%;line-height:1.9;font-size:14px;
+white-space:pre-wrap;overflow-wrap:anywhere;
+position:relative;animation:appear .18s ease
 }
 
-.bot{background:#393052;align-self:flex-start}
-.user{background:#7048bd;align-self:flex-end}
+@keyframes appear{
+from{opacity:0;transform:translateY(5px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.bot{
+background:#393052;align-self:flex-start;
+border-bottom-right-radius:4px
+}
+
+.user{
+background:#7048bd;align-self:flex-end;
+border-bottom-left-radius:4px
+}
+
+.message-time{
+display:block;text-align:left;
+font-size:9px;color:#d4c7e9;
+margin-top:3px;opacity:.8
+}
 
 .error{
-background:#592c3c;
-border:1px solid #a84d68;
-color:#ffe0e8;
-max-width:100%;
-font-size:12px;
-direction:ltr;
-text-align:left
+background:#592c3c;border:1px solid #a84d68;
+color:#ffe0e8;max-width:100%;
+font-size:12px;direction:ltr;text-align:left
+}
+
+.typing{
+background:#393052;align-self:flex-start;
+border-radius:15px;padding:12px 17px;
+color:#d9c9f5;font-size:12px
+}
+
+.typing span{
+display:inline-block;width:5px;height:5px;
+background:#c4a5ff;border-radius:50%;
+margin:0 2px;animation:blink 1s infinite
+}
+
+.typing span:nth-child(2){animation-delay:.2s}
+.typing span:nth-child(3){animation-delay:.4s}
+
+@keyframes blink{
+0%,60%,100%{opacity:.3;transform:translateY(0)}
+30%{opacity:1;transform:translateY(-4px)}
 }
 
 .image-message{
-background:#393052;
-align-self:flex-start;
-width:min(85%,360px);
-padding:10px;
-border-radius:14px
+background:#393052;align-self:flex-start;
+width:min(85%,360px);padding:10px;border-radius:14px
 }
 
 .image-message img{
-display:block;
-width:100%;
-height:auto;
-border-radius:10px
+display:block;width:100%;height:auto;border-radius:10px
 }
 
 .image-caption{
-font-size:13px;
-color:#e2d8f8;
-margin-top:8px;
-white-space:pre-wrap
+font-size:13px;color:#e2d8f8;
+margin-top:8px;white-space:pre-wrap
 }
 
 .chat-input{
-display:flex;
-gap:8px;
-padding:12px;
+display:flex;gap:8px;padding:12px;
 border-top:1px solid #393251;
-flex-wrap:wrap
+align-items:flex-end;background:#211e35
 }
 
-.chat-input input{
-flex:1;
-min-width:150px;
-background:#17152c;
-border:1px solid #49405f;
-border-radius:12px;
-padding:13px;
-color:white;
-font-size:14px
+.chat-input textarea{
+flex:1;min-width:0;resize:none;
+min-height:45px;max-height:120px;
+background:#17152c;border:1px solid #49405f;
+border-radius:14px;padding:13px;
+color:white;font-size:14px;font-family:inherit;
+outline:none;line-height:1.6
+}
+
+.chat-input textarea:focus{
+border-color:#9870e3
 }
 
 .send{background:#8055d9}
 .image-button{background:#a044a8}
 
-.send:disabled,.image-button:disabled{opacity:.5;cursor:not-allowed}
+.send:disabled,.image-button:disabled{
+opacity:.5;cursor:not-allowed
+}
 
 .note{
-margin-top:30px;
-padding:16px;
-border-radius:14px;
-background:#211e35;
-color:#bdb7d0;
-font-size:12px;
-line-height:2
+margin-top:30px;padding:16px;
+border-radius:14px;background:#211e35;
+color:#bdb7d0;font-size:12px;line-height:2
 }
 
-footer{
-text-align:center;
-padding:25px;
-color:#817b98;
-font-size:12px
-}
+footer{text-align:center;padding:25px;color:#817b98;font-size:12px}
 
-@media(max-width:480px){
+@media(max-width:520px){
 .hero h1{font-size:27px}
-main{padding:20px 14px}
-.chat-input{gap:6px}
-.chat-input button{flex:1}
+main{padding:20px 12px}
+.messages{height:55vh;min-height:320px}
+.chat-input{gap:6px;padding:9px}
+.chat-input button{padding:12px 10px;font-size:12px}
+.message{max-width:90%}
 }
 </style>
 </head>
@@ -232,7 +246,6 @@ main{padding:20px 14px}
 <h2 class="section-title">ونيسك ❤️</h2>
 
 <section class="characters">
-
 <div class="character">
 <div class="avatar">🌹</div>
 <h3>الحبيبة الافتراضية</h3>
@@ -241,43 +254,39 @@ main{padding:20px 14px}
 ابدأ المحادثة
 </button>
 </div>
-
 </section>
 
 <section id="chat">
 
 <div class="chat-head">
+<div class="profile">
+<div class="profile-avatar">🌹</div>
+<div class="profile-info">
 <strong id="chatName">الحبيبة الافتراضية</strong>
-<button onclick="closeChat()">×</button>
+<div class="online" id="chatStatus">● متصلة الآن</div>
+</div>
+</div>
+<button onclick="closeChat()" aria-label="إغلاق المحادثة">×</button>
 </div>
 
 <div class="messages" id="messages"></div>
 
 <div class="chat-input">
-
-<input
+<textarea
 id="userMessage"
-placeholder="اكتب رسالتك أو وصف الصورة..."
-autocomplete="off"
->
+placeholder="اكتب رسالتك..."
+rows="1"
+></textarea>
 
-<button
-class="send"
-id="sendButton"
-onclick="sendMessage()"
->
+<button class="send" id="sendButton" onclick="sendMessage()">
 إرسال
 </button>
 
-<button
-class="image-button"
-id="imageButton"
-onclick="generateImage()"
->
-🖼️ إنشاء صورة
+<button class="image-button" id="imageButton" onclick="generateImage()">
+🖼️ صورة
 </button>
-
 </div>
+
 </section>
 
 <div class="note">
@@ -292,11 +301,24 @@ onclick="generateImage()"
 
 <script>
 
-const API_URL="https://wanees-ai-api.ahmedalnashe3.workers.dev/";
+// عنوان الخادم الجديد
+const API_URL="https://wanees-ai-api.vercel.app/";
 
 let currentPersona="lover";
 let history=[];
 let busy=false;
+
+function getTime(){
+return new Date().toLocaleTimeString("ar-IQ",{
+hour:"2-digit",
+minute:"2-digit"
+});
+}
+
+function scrollMessages(){
+const box=document.getElementById("messages");
+box.scrollTop=box.scrollHeight;
+}
 
 function addMessage(text,type){
 
@@ -304,10 +326,19 @@ const box=document.getElementById("messages");
 const item=document.createElement("div");
 
 item.className="message "+type;
-item.textContent=text;
+
+const content=document.createElement("div");
+content.textContent=text;
+
+const time=document.createElement("span");
+time.className="message-time";
+time.textContent=getTime();
+
+item.appendChild(content);
+item.appendChild(time);
 
 box.appendChild(item);
-box.scrollTop=box.scrollHeight;
+scrollMessages();
 
 return item;
 }
@@ -315,8 +346,8 @@ return item;
 function addImageMessage(imageData,caption){
 
 const box=document.getElementById("messages");
-
 const item=document.createElement("div");
+
 item.className="image-message";
 
 const img=document.createElement("img");
@@ -327,11 +358,32 @@ const text=document.createElement("div");
 text.className="image-caption";
 text.textContent=caption || "صورة من وَنيس ❤️";
 
+const time=document.createElement("span");
+time.className="message-time";
+time.textContent=getTime();
+
 item.appendChild(img);
 item.appendChild(text);
+item.appendChild(time);
 
 box.appendChild(item);
-box.scrollTop=box.scrollHeight;
+scrollMessages();
+
+return item;
+}
+
+function showTyping(){
+
+const box=document.getElementById("messages");
+const item=document.createElement("div");
+
+item.className="typing";
+item.id="typingIndicator";
+
+item.innerHTML='وَنيس تكتب الآن <span></span><span></span><span></span>';
+
+box.appendChild(item);
+scrollMessages();
 
 return item;
 }
@@ -351,6 +403,8 @@ addMessage(
 
 document.getElementById("chat").style.display="block";
 document.getElementById("chat").scrollIntoView({behavior:"smooth"});
+
+document.getElementById("userMessage").focus();
 }
 
 function closeChat(){
@@ -368,7 +422,10 @@ document.getElementById("sendButton").textContent=
 value ? "انتظر..." : "إرسال";
 
 document.getElementById("imageButton").textContent=
-value ? "جاري العمل..." : "🖼️ إنشاء صورة";
+value ? "جاري..." : "🖼️ صورة";
+
+document.getElementById("chatStatus").textContent=
+value ? "● تكتب لك الآن..." : "● متصلة الآن";
 }
 
 async function sendMessage(){
@@ -382,13 +439,14 @@ if(!value)return;
 
 addMessage(value,"user");
 input.value="";
+input.style.height="45px";
 
 history.push({role:"user",content:value});
 history=history.slice(-12);
 
 setBusy(true);
 
-const loading=addMessage("وَنيس يكتب لك... ❤️","bot");
+const loading=showTyping();
 
 try{
 
@@ -403,7 +461,6 @@ history:history.slice(-12)
 });
 
 const responseText=await response.text();
-
 let data;
 
 try{
@@ -411,8 +468,7 @@ data=JSON.parse(responseText);
 }catch(error){
 throw new Error(
 "تعذر قراءة رد الخادم. HTTP: "+
-response.status+
-" | "+responseText.slice(0,400)
+response.status+" | "+responseText.slice(0,300)
 );
 }
 
@@ -444,7 +500,7 @@ history=history.slice(-12);
 loading.remove();
 
 addMessage(
-"تعذر الاتصال بوَنيس.\nسبب الخطأ:\n"+
+"حبيبتي، صار عندي خلل بالاتصال 😔\n"+
 (error.message || String(error)),
 "error"
 );
@@ -456,6 +512,7 @@ console.error("Wanees chat error:",error);
 setBusy(false);
 
 }
+
 }
 
 async function generateImage(){
@@ -468,7 +525,7 @@ const prompt=input.value.trim();
 if(!prompt){
 
 addMessage(
-"اكتب وصف الصورة التي تريدها أولاً ❤️",
+"اكتب وصف الصورة اللي تريدها أولاً ❤️",
 "bot"
 );
 
@@ -479,13 +536,11 @@ return;
 addMessage("🖼️ طلب صورة: "+prompt,"user");
 
 input.value="";
+input.style.height="45px";
 
 setBusy(true);
 
-const loading=addMessage(
-"وَنيس ينشئ الصورة الآن... انتظر قليلاً 🎨",
-"bot"
-);
+const loading=showTyping();
 
 try{
 
@@ -500,62 +555,54 @@ prompt:prompt
 });
 
 const responseText=await response.text();
-
 let data;
 
 try{
-
 data=JSON.parse(responseText);
-
 }catch(error){
-
 throw new Error(
 "تعذر قراءة رد الخادم. HTTP: "+
-response.status+
-" | "+responseText.slice(0,400)
+response.status+" | "+responseText.slice(0,300)
 );
-
 }
 
 if(!response.ok || !data.success){
-
 throw new Error(
 "HTTP "+response.status+" | "+
 (data.error || "فشل إنشاء الصورة")+
 (data.details ? " | "+data.details : "")
 );
-
 }
 
 if(
 typeof data.image!=="string" ||
 !data.image.startsWith("data:image/")
 ){
-
 throw new Error("الخادم لم يرجع صورة صالحة.");
-
 }
+
+loading.remove();
 
 const imageItem=addImageMessage(
 data.image,
-"تفضل، هذه الصورة التي طلبتها ❤️"
+"تفضّل، هذه الصورة اللي طلبتها ❤️"
 );
 
 const img=imageItem.querySelector("img");
 
 img.onerror=function(){
-
 addMessage(
 "وصلت بيانات الصورة، لكن تعذر عرضها. حاول مرة أخرى.",
 "error"
 );
-
 };
 
 }catch(error){
 
+loading.remove();
+
 addMessage(
-"تعذر إنشاء الصورة.\nسبب الخطأ:\n"+
+"تعذر إنشاء الصورة.\n"+
 (error.message || String(error)),
 "error"
 );
@@ -564,20 +611,29 @@ console.error("Wanees image error:",error);
 
 }finally{
 
-loading.remove();
 setBusy(false);
 
 }
 
 }
 
-document
-.getElementById("userMessage")
-.addEventListener("keydown",function(event){
+// Enter للإرسال و Shift+Enter لسطر جديد
+const messageInput=document.getElementById("userMessage");
 
-if(event.key==="Enter"){
+messageInput.addEventListener("keydown",function(event){
+
+if(event.key==="Enter" && !event.shiftKey){
+event.preventDefault();
 sendMessage();
 }
+
+});
+
+// تمديد مربع الكتابة تلقائياً
+messageInput.addEventListener("input",function(){
+
+this.style.height="45px";
+this.style.height=Math.min(this.scrollHeight,120)+"px";
 
 });
 
